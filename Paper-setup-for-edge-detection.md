@@ -19,7 +19,7 @@ This repository uses the Intel Realsense Depth Camera D435i. There is a simple c
 
 <img align="left" width="280" height="423" src="https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/empty-table.jpeg">
 <img align="left" width="280" height="423" src="https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/paper-setup.jpg">
-<img align="left" width="280" height="423" src="https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/all-zeroes.jpg">
+<!img align="left" width="280" height="423" src="https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/all-zeroes.jpg"!>
 
 
 
