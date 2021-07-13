@@ -1,4 +1,12 @@
+This page contains information on robot and scene configuration to run scripts from the tic-tac-toe repository.
+
 # Lab workspace setup:
-The MH5L robot can be found in the AIMS lab. There is a yellow piece of tape on the robot table that the paper must be aligned with as shown below. 
-![](https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/paper-setup.jpg)
+This repository uses the Motoman MH5L robot which can be found in the AIMS lab. There is a yellow piece of tape on the robot table that the paper must be aligned with as shown below. The code requires a standard 8.5''x 11'' paper for accurate object location output.
+
+
+# Camera setup:
+This repository uses the Intel Realsense Depth Camera D435i. There is a simple camera mount that attaches the camera to the MH5L robot. Any camera mount will work as long as the camera is in the same orientation when executing ```rectangle_detection.py``` (camera height is not fixed).
+![](https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/paper-setup.jpg)![](https://github.com/OSU-AIMS/tic-tac-toe/blob/melodic/doc/all-zeroes.jpg)
+
+
 
