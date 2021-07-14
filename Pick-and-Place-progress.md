@@ -21,7 +21,7 @@
 * No landing pad, object can be anywhere in the view of the camera
 * Contour detection looks for the largest rectangle in view
 * Extracting object info from a single image is easier to work with than continuous video feed
-* 
+
 ### Limitations/Issues:
 * No reference object for pixel to centimeter conversion limits camera to a fixed height
 * Requires a solid color background or will detect table characteristics as contours
@@ -32,11 +32,11 @@ Relevant files:
 
 
 
-## Color vision 
+## Color vision:
 * Used OpenCV image manipulation capabilities to filter color channels before running through contour detection filter
 * filters out background to make contour detection easier and more accurate
 * helps with filtering out the shadows of the robot and the object itself
-* 
+
 
 
 
