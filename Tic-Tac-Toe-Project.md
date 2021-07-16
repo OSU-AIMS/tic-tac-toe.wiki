@@ -11,10 +11,11 @@
 ## Project Constraints
 - The Human player was always O & the computer was always X
 - Human goes first, followed by robot
-- Tic-tac-toe board in a static location and orientation
+- Tic-tac-toe board in a static location and orientation for each play
 - Pieces the robot will pick up in a static location
-- Specific application of tic-tac-toe is made for the Motoman MH5L robot. 
-- 
+- Specific application of tic-tac-toe is made for the Motoman MH5L robot
+
+{insert photos of area & dimensions}
 
 
 
