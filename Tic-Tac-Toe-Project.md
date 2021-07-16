@@ -15,9 +15,6 @@
 - Pieces the robot will pick up in a static location
 - Specific application of tic-tac-toe is made for the Motoman MH5L robot
 
-{insert photos of area & dimensions}
-
-
 
 ### Computer Environments: 
 - Python 2.7
@@ -28,4 +25,4 @@
 ### Physical Setup: 
 * Tic-tac-toe board printed on 8.5x11 in paper
 * Blocks were used for ease of picking & were made using scrap wood
-* 
+{insert photos of area & dimensions}
