@@ -1,8 +1,22 @@
-# Phase 1: Static Board & Pieces
+# Phase 1: Static Board & Pieces 
+## Purpose of Phase 1: 
+- Proof of Concept of using the robot to loop motions of computer vision to scan the board & determine next move + robot motion to pick & place an object
 
-For the first phase of the project, we kept the tic-tac-toe board in a static location and orientation. We also kept the pieces the robot will pick up in a static location. The reason being, we didn't have to program vision to recognize orientation and location of the board and pieces. 
+## Project Description: 
+- A tic-tac-toe board was printed on a piece of paper
+- Blocks were used for ease of picking them up. 
+- The computer vision was used to recognize the X's & O's rather than the blocks
+- AI to determine next move is based on Minimax Algorithm code found on GitHub (insert link)
 
-This specific application of tic-tac-toe is made for the motoman MH5L robot. 
+## Project Constraints
+- The Human player was always O & the computer was always X
+- Human goes first, followed by robot
+- Tic-tac-toe board in a static location and orientation
+- Pieces the robot will pick up in a static location
+- Specific application of tic-tac-toe is made for the Motoman MH5L robot. 
+- 
+
+
 
 ### Computer Environments: 
 - Python 2.7
@@ -10,6 +24,7 @@ This specific application of tic-tac-toe is made for the motoman MH5L robot.
 - Motoman MH5L Robot
 
 
-## Purpose of Phase 1: 
-- Proof of Concept of using the robot to loop motions of computer vision and robot motion to pick & place an object
-
+### Physical Setup: 
+* Tic-tac-toe board printed on 8.5x11 in paper
+* Blocks were used for ease of picking & were made using scrap wood
+* 
