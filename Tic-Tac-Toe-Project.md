@@ -25,4 +25,16 @@
 ### Physical Setup: 
 * Tic-tac-toe board printed on 8.5x11 in paper
 * Blocks were used for ease of picking & were made using scrap wood
-{insert photos of area & dimensions}
+<img src="https://media.discordapp.net/attachments/864553273772212234/867470032737009675/image0.jpg" alt="alt text" width="200" height="200">
+<img src="https://media.discordapp.net/attachments/864553273772212234/867469986028060702/image1.jpg" alt="Distance from" width="200" height="200">
+<img src="https://media.discordapp.net/attachments/864553273772212234/867469985655291904/image0.jpg" alt="Distance from" width="200" height="200">
+<img src="https://media.discordapp.net/attachments/864553273772212234/867470047089393674/image0.jpg" alt="Distance from" width="300" height="300">
+
+***
+### Above Images From left to right: 
+* Area for board and block placement. 
+* Distance from robot center to corner of top right blue tape = ~ 67 cm
+* Distance between block place(left blue tape) & board placement (right blue tape) = ~ 30 cm
+* Complete setup of the tic-tac-toe game
+***
+
