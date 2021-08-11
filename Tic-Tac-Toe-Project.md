@@ -15,6 +15,9 @@
 - Pieces the robot will pick up in a static location
 - Specific application of tic-tac-toe is made for the Motoman MH5L robot
 
+## Limitations:
+- Static board required precise setup for both camera view and board location. Any discrepancy in either would result in inaccurate or invalid robot moves.
+
 
 ### Computer Environments: 
 - Python 2.7
@@ -37,4 +40,27 @@
 * Distance between block place(left blue tape) & board placement (right blue tape) = ~ 30 cm
 * Complete setup of the tic-tac-toe game
 ***
+
+
+# Phase 2: Move-able board & Static X pieces (no fiducial markers)
+## Purpose of Phase 2:
+- Exploration of capabilities and limitations of using only contour detection to find position/orientation without the use of fiducial markers. 
+
+### Project Description:
+- A [tictactoe board](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/board_8x8x0.5_inch.STL) was 3D printed (White ABS)
+- [X](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/x-piece-1.0x1.0%20in%20-0.50%20in%20thick.STL) and [O](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/circle-piece-D%3D1%2Cd%3D0.55%20in.STL) pieces 3D printed (White ABS)
+- The computer vision only sees player's O pieces, X pieces are in predetermined locations for robot to move
+- AI to determine next move is based on Minimax Algorithm code found on GitHub (insert link)
+- Utilizes rostopics for camera image data (realsense-ros)
+
+## Project Constraints
+- The Human player is O & the computer is X
+- Full Tic-tac-toe board has to be in view of camera
+- Camera always in same orientation when scanning board, camera rotation transform hardcoded
+- Pieces the robot will pick up in a static location
+- Requires custom moveit config for camera transform 
+
+## Limitations:
+- The symmetry of the square board makes full 180 degree orientation detection very difficult. The team tried using both PCA/eigenvectors and point slope from square corners. Both methods could not differentiate any multiple of 90 degrees for the square board. 
+-
 
