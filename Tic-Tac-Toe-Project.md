@@ -63,4 +63,13 @@
 ## Limitations:
 - The symmetry of the square board makes full 180 degree orientation detection very difficult. The team tried using both PCA/eigenvectors and point slope from square corners. Both methods could not differentiate any multiple of 45 degrees for the square board. The board must be below a +/- 45 degree rotation perpendicular to the camera for accurate gameplay loop.
 
+### Computer Environments: 
+- Python 2.7
+- Ubuntu 18.04
+- Motoman MH5L Robot
+- Realsense-ros
+
+
+### Physical Setup: 
+TODO: insert images and/or video
 
