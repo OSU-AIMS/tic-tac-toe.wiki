@@ -47,8 +47,8 @@
 - Exploration of capabilities and limitations of using only contour detection to find position/orientation without the use of fiducial markers. 
 
 ### Project Description:
-- A [tictactoe board](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/board_8x8x0.5_inch.STL) was 3D printed (White ABS)
-- [X](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/x-piece-1.0x1.0%20in%20-0.50%20in%20thick.STL) and [O](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/circle-piece-D%3D1%2Cd%3D0.55%20in.STL) pieces 3D printed (White ABS)
+- 3D printed [tictactoe board](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/board_8x8x0.5_inch.STL) (White ABS)
+- 3D printed [X](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/x-piece-1.0x1.0%20in%20-0.50%20in%20thick.STL) and [O](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/circle-piece-D%3D1%2Cd%3D0.55%20in.STL) pieces (White ABS)
 - The computer vision only sees player's O pieces, X pieces are in predetermined locations for robot to move
 - AI to determine next move is based on Minimax Algorithm code found on GitHub (insert link)
 - Utilizes rostopics for camera image data (realsense-ros)
