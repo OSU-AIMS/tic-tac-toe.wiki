@@ -75,7 +75,7 @@ Using markers such as colored dots or [ArUco markers](https://docs.opencv.org/3.
 ### Physical Setup: 
 TODO: insert images and/or video
 - 3D printed tic-tac-toe board with pieces
-![](https://media.discordapp.net/attachments/858864456641413172/879754656463609856/IMG_3966.JPG? width="200" height="200")
+<img src = "https://media.discordapp.net/attachments/858864456641413172/879754656463609856/IMG_3966.JPG" width="200" height="200">
 
 
 # Phase 3: Move-able board & Static X pieces (fiducial markers- Colored dots)
