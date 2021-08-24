@@ -99,3 +99,8 @@ TODO: insert images and/or video
 - Ubuntu 18.04
 - Motoman MH5L Robot
 - Realsense-ros
+
+### Physical Setup:
+<img src = "https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/sample_content/sample_images/1X_1O_ATTACHED_coloredSquares_Color_Color.png?" width="200" height="200">
+Above images: 
+Top left: Game board with colored squares as markers.
