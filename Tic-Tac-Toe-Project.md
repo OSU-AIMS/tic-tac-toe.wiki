@@ -63,7 +63,7 @@
 ## Limitations:
 - The symmetry of the square board makes full 180 degree orientation detection very difficult. The team tried using both PCA/eigenvectors and point slope from square corners. Both methods could not differentiate any multiple of 45 degrees for the square board. The board must be below a +/- 45 degree rotation perpendicular to the camera for accurate gameplay loop. 
 
-Using markers such as colored dots or [ArUco markers](https://docs.opencv.org/3.4/d5/dae/tutorial_aruco_detection.html) to break the symmerty and allow OpenCv to more accurately detect orientation of the tic-tac-toe board.
+Using markers such as colored dots or [ArUco markers](https://docs.opencv.org/3.4/d5/dae/tutorial_aruco_detection.html) to break the symmetry and allow OpenCv to more accurately detect orientation of the tic-tac-toe board. See Phase 3 for more information.
 
 ### Computer Environments: 
 - Python 2.7
@@ -74,4 +74,28 @@ Using markers such as colored dots or [ArUco markers](https://docs.opencv.org/3.
 
 ### Physical Setup: 
 TODO: insert images and/or video
+- 3D printed tic-tac-toe board with pieces
+![](https://media.discordapp.net/attachments/858864456641413172/879754656463609856/IMG_3966.JPG?width=503&height=671)
 
+
+# Phase 3: Move-able board & Static X pieces (fiducial markers- Colored dots)
+## Purpose of Phase 3:
+- Exploration of capabilities and limitations of using only contour detection to find position/orientation using the colored squares to break symmetry
+
+### Project Description:
+- 3D printed [tictactoe board](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/board_8x8x0.5_inch.STL) (White ABS)
+- 3D printed [X](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/x-piece-1.0x1.0%20in%20-0.50%20in%20thick.STL) and [O](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/circle-piece-D%3D1%2Cd%3D0.55%20in.STL) pieces (White ABS)
+- The computer vision only sees player's O pieces, X pieces are in predetermined locations for robot to move
+- AI to determine next move is based on Minimax Algorithm code found on GitHub (insert link)
+- Utilizes rostopics for camera image data (realsense-ros)
+- Colored dots are recognized using Dream 3D for first attempt
+(ENTER CORRECT PROCESS HERE ONCE COMPLETE)
+
+## Limitations:
+- Dream3D works with static images and the game board can move in-between player moves. Using a static image would not be ideal in this scenario. 
+
+### Computer Environments: 
+- Python 2.7
+- Ubuntu 18.04
+- Motoman MH5L Robot
+- Realsense-ros
