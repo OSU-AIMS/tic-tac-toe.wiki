@@ -61,7 +61,9 @@
 - Requires custom moveit config for camera transform 
 
 ## Limitations:
-- The symmetry of the square board makes full 180 degree orientation detection very difficult. The team tried using both PCA/eigenvectors and point slope from square corners. Both methods could not differentiate any multiple of 45 degrees for the square board. The board must be below a +/- 45 degree rotation perpendicular to the camera for accurate gameplay loop.
+- The symmetry of the square board makes full 180 degree orientation detection very difficult. The team tried using both PCA/eigenvectors and point slope from square corners. Both methods could not differentiate any multiple of 45 degrees for the square board. The board must be below a +/- 45 degree rotation perpendicular to the camera for accurate gameplay loop. 
+
+Using markers such as colored dots or [ArUco markers](https://docs.opencv.org/3.4/d5/dae/tutorial_aruco_detection.html) to break the symmerty and allow OpenCv to more accurately detect orientation of the tic-tac-toe board.
 
 ### Computer Environments: 
 - Python 2.7
