@@ -93,6 +93,7 @@ TODO: insert images and/or video
 
 ## Limitations:
 - Dream3D works with static images and the game board can move in-between player moves. Using a static image would not be ideal in this scenario. 
+Now using an image topic to obtain a frame and perform object & orientation detection. 
 
 ### Computer Environments: 
 - Python 2.7
