@@ -105,3 +105,4 @@ TODO: insert images and/or video
 
 Above images: 
 Top left: Game board with colored squares as markers.
+Top Right: Orientation detection using colored squares as markers
