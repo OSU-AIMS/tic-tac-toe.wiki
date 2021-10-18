@@ -81,6 +81,7 @@ TODO: insert images and/or video
 # Phase 3: Move-able board & Static X pieces (fiducial markers- Colored dots)
 ## Purpose of Phase 3:
 - Exploration of capabilities and limitations of using only contour detection to find position/orientation using the colored squares to break symmetry
+- Using fiducial markers (3 colored squares) to detect orientation of tic-tac-toe board
 
 ### Project Description:
 - 3D printed [tictactoe board](https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/meshes/board_8x8x0.5_inch.STL) (White ABS)
@@ -88,8 +89,9 @@ TODO: insert images and/or video
 - The computer vision only sees player's O pieces, X pieces are in predetermined locations for robot to move
 - AI to determine next move is based on Minimax Algorithm code found on GitHub (insert link)
 - Utilizes rostopics for camera image data (realsense-ros)
-- Colored dots are recognized using Dream 3D for first attempt
-(ENTER CORRECT PROCESS HERE ONCE COMPLETE)
+- Colored dots are recognized using Dream 3D for first attempt --> Dream3D works with static image not frames from video
+- Used color detection to find red-blue-green squares and obtain orientation --> Inconsistent detection
+- Using a Kernel to detect color position and determine orientation 
 
 ## Limitations:
 - Dream3D works with static images and the game board can move in-between player moves. Using a static image would not be ideal in this scenario. 
