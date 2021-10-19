@@ -123,6 +123,11 @@ Top Right: Orientation detection using colored squares as markers
 - Determine pixel location based on heatmap
 - Determine orientation by how much kernel matrix needs to rotate to match RGB values
 
+Reason for Image Kernel:
+- We know that the colors green, red, blue are in the image, but we need to find the location. 
+- Phase 3 method finds the color in the image and then finds the location. The limitations of Phase 3 is detecting colors purely through RGB values that fall within a threshold. This leads to inaccurate detection, inconsistent readings, and fluctuating color detection. 
+- Phase 4 implements a kernel which reads the RGB values in the image and sees if the match to Red (255,0,0), Green (0,255,0), or Blue (0,0,255) and create a heatmap of where the colors closest to True Red, Green, and Blue are in the image. This is more accurate because kernels do not rely on a threshold to detect the color, they use convolutions to output the spot that match closely to the RGB values of Red, Green, and Blue. Even if the lighting fluctuates, this method should be robust enough to detect the color location. 
+
 ### Computer Environments: 
 - Python 2.7
 - Ubuntu 18.04
