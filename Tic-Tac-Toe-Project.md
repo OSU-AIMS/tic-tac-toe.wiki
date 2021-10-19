@@ -122,3 +122,10 @@ Top Right: Orientation detection using colored squares as markers
 - Using image Kernel of RBG to pass over image, create a heat map of where the color red, blue, green are in the image.
 - Determine pixel location based on heatmap
 - Determine orientation by how much kernel matrix needs to rotate to match RGB values
+
+### Computer Environments: 
+- Python 2.7
+- Ubuntu 18.04
+- Motoman MH5L Robot
+- Realsense-ros
+- OpenCV version 4.2.0
