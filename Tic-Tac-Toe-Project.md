@@ -90,8 +90,7 @@ TODO: insert images and/or video
 - AI to determine next move is based on Minimax Algorithm code found on GitHub (insert link)
 - Utilizes rostopics for camera image data (realsense-ros)
 - Colored dots are recognized using Dream 3D for first attempt --> Dream3D works with static image not frames from video
-- Used color detection to find red-blue-green squares and obtain orientation --> Inconsistent detection
-- Using a Kernel to detect color position and determine orientation 
+- Used color detection to find red-blue-green squares and obtain orientation
 
 ## Limitations:
 - Dream3D works with static images and the game board can move in-between player moves. Using a static image would not be ideal in this scenario. 
@@ -102,6 +101,7 @@ Now using an image topic to obtain a frame and perform object & orientation dete
 - Ubuntu 18.04
 - Motoman MH5L Robot
 - Realsense-ros
+- OpenCV version 4.2.0
 
 ### Physical Setup:
 <img src = "https://github.com/OSU-AIMS/tic-tac-toe/blob/TheGame/sample_content/sample_images/1X_1O_ATTACHED_coloredSquares_Color_Color.png?" width="600" height="400">
@@ -112,3 +112,13 @@ Now using an image topic to obtain a frame and perform object & orientation dete
 Above images: 
 Top left: Game board with colored squares as markers.
 Top Right: Orientation detection using colored squares as markers
+
+# Phase 4: Using Image Kernel to detect color location - Move-able board & Static X pieces
+## Purpose of Phase 4:
+- Using image kernel to detect location of blue, green, and red squares in the image
+- Obtain location in image, obtain orientation
+
+### Project Description:
+- Using image Kernel of RBG to pass over image, create a heat map of where the color red, blue, green are in the image.
+- Determine pixel location based on heatmap
+- Determine orientation by how much kernel matrix needs to rotate to match RGB values
