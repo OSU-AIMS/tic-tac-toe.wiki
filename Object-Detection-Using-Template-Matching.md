@@ -123,6 +123,7 @@ image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
 ### References for SIFT:
 * https://www.analyticsvidhya.com/blog/2019/10/detailed-guide-powerful-sift-technique-image-matching-python/
 * https://medium.com/data-breach/introduction-to-sift-scale-invariant-feature-transform-65d7f3a72d40
+* http://www.cse.psu.edu/~rtc12/CSE486/lecture31_6pp.pdf
 
 ## SURF:
 * (to be added later)
