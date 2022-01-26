@@ -1,10 +1,18 @@
 Based on Github issue: [RGB Image Kernel-Based Board Pose Detection](https://github.com/OSU-AIMS/tic-tac-toe/issues/10)
 
 ## Note for use: 
-* MatchTemplate works well for objects whose size, orientation, and camera focal length does not change. 
-* MatchTemplate extremely sensitive to rotation, viewing angle, and scale
-* Function is extremely sensitive to rotation, viewing angle, and scale
+* MatchTemplate works well for objects whose size, orientation, and camera focal length **does not change.** 
+* Static Images/Environments = Good Detection
+* MatchTemplate **extremely sensitive** to rotation, viewing angle, and scale. 
+* Dynamic Environments = Not so good detection without other additions to make it more robus
 * Input image must match the template image. So, if input image is RGB while template image is Grayscale, matchTemplate() won't work
+
+***
+Computer Environment: 
+* Ubuntu 18.04
+* Python 2.7
+* OpenCV: 4.2.0
+***
 
 ## Important Documents: 
 * MatchTemplate Docs: https://docs.opencv.org/4.2.0/de/da9/tutorial_template_matching.html
@@ -94,7 +102,7 @@ listener = tf2_ros.TransformListener(tfBuffer)
 # create subscriber to ros Image Topic - pulled from kernel_color_detect
 image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
 ```
-* Ran the launch file1 for the camera (t2_vision) along with the script for Colored Square Detect
+* Ran the launch file for the camera (t2_vision) along with the script for Colored Square Detect
 
 
 # Making Template Matching More Robust: 
@@ -104,7 +112,8 @@ image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
 ## SIFT: 
 * Scale Invariant Feature Transform - Feature Detection in Computer Vision
 * Locates Key Points of the image to be used as features for image during model training → Key Points aren’t affected by size/orientation of image
-Major advantages of SIFT are
+
+**Major advantages of SIFT are**
 * Locality: features are local, so robust to occlusion and clutter (no prior segmentation)
 * Distinctiveness: individual features can be matched to a large database of objects
 * Quantity: many features can be generated for even small objects
@@ -116,11 +125,9 @@ Major advantages of SIFT are
 * https://medium.com/data-breach/introduction-to-sift-scale-invariant-feature-transform-65d7f3a72d40
 
 ## SURF:
-
+* (to be added later)
 ### References for SURF:
+* https://medium.com/data-breach/introduction-to-surf-speeded-up-robust-features-c7396d6e7c4e
 
-## FREAK:
 
-### References for FREAK:
-*https://medium.com/data-breach/introduction-to-surf-speeded-up-robust-features-c7396d6e7c4e
 
