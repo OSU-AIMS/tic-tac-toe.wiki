@@ -63,5 +63,28 @@ cv2.imwrite('res_match_template_Blue_BoundingBox.tiff', b_box_image)
 * (To be added later)
 
 # Making Template Matching More Robust: 
-Template matching is sensitive to changes in lighting, scale, rotation, etc which isn’t ideal for object detection in dynamic environments
-Various methods to making Template Matching more robust to fluctuations in the environments
+* Template matching is sensitive to changes in lighting, scale, rotation, etc which isn’t ideal for object detection in dynamic environments
+* Various methods to making Template Matching more robust to fluctuations in the environments
+
+## SIFT: 
+* Scale Invariant Feature Transform - Feature Detection in Computer Vision
+* Locates Key Points of the image to be used as features for image during model training → Key Points aren’t affected by size/orientation of image
+Major advantages of SIFT are
+* Locality: features are local, so robust to occlusion and clutter (no prior segmentation)
+* Distinctiveness: individual features can be matched to a large database of objects
+* Quantity: many features can be generated for even small objects
+* Efficiency: close to real-time performance
+* Extensibility: can easily be extended to a wide range of different feature types, with each adding robustness
+
+### References for SIFT:
+* https://www.analyticsvidhya.com/blog/2019/10/detailed-guide-powerful-sift-technique-image-matching-python/
+* https://medium.com/data-breach/introduction-to-sift-scale-invariant-feature-transform-65d7f3a72d40
+
+## SURF:
+
+### References for SURF:
+
+## FREAK:
+
+### References for FREAK:
+
