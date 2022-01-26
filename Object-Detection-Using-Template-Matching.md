@@ -1,23 +1,22 @@
-Based on Github issue: [Creating a Heatmap to detect a blue square · Issue #10 · OSU-AIMS/tic-tac-toe (github.com) ](https://github.com/OSU-AIMS/tic-tac-toe/issues/10)
+Based on Github issue: [RGB Image Kernel-Based Board Pose Detection](https://github.com/OSU-AIMS/tic-tac-toe/issues/10)
 
 ## Note for use: 
 * MatchTemplate works well for objects whose size, orientation, and camera focal length does not change. 
 * MatchTemplate extremely sensitive to rotation, viewing angle, and scale
 * Function is extremely sensitive to rotation, viewing angle, and scale
-* Input image must match the template image. So if input image is RGB while template image is Grayscale, matchTemplate() won't work
+* Input image must match the template image. So, if input image is RGB while template image is Grayscale, matchTemplate() won't work
 
 ## Important Documents: 
 * MatchTemplate Docs: https://docs.opencv.org/4.2.0/de/da9/tutorial_template_matching.html
-* These docs show the parameters for MatchTemplate()
-* From what I can gather, it looks like the methods have a varying degree of sensitivity and both method 4 & 5 work in the straight and angled orientations
-* The Max & Min loc returned by the function are the top right & bottom left corners of the bounding box respectively --> use these to get the center of the bounding box and get orientation of the entire board
+* MatchTemplate methods: https://docs.opencv.org/4.2.0/d4/dc6/tutorial_py_template_matching.html
+There are 5 different methods you can use with varying degrees of sensitivity and accuracy.
 
 I used MatchTemplate by using an image as the kernel. But I was not able to use an array as a kernel. 
 
 ***
 
 From imread() docs: In the case of color images, the decoded images will have the channels stored in B G R order.
-By default the number of pixels must be less than 2^30. Limit can be set using system variable OPENCV_IO_MAX_IMAGE_PIXELS
+By default, the number of pixels must be less than 2^30. Limit can be set using system variable OPENCV_IO_MAX_IMAGE_PIXELS
 
 #### Process for using matchTemplate() with a STATIC image:
 * Read image using cv2.imread()
@@ -29,9 +28,11 @@ Code:
 image = cv2.imread("tic_tac_toe_images/twistCorrectedColoredSquares_Color.tiff")
 
 # Creating Kernels from cropped images
-kernel_b = cv2.imread('tic_tac_toe_images/blue_square_crop.tiff')    # blue square detection
-kernel_r = cv2.imread('tic_tac_toe_images/red_square_crop.tiff')      # red square detection
-kernel_g = cv2.imread('tic_tac_toe_images/green_square_crop.tiff') # green square detection
+CWD = dirname(abspath(__file__)) # Control Working Directory - goes to script location
+RESOURCES = join(CWD,'tic_tac_toe_images') # combine script location with folder name
+# blue_square = 'blue_square_crop.tiff'  - Used for Static Image and other images at the same depth & focal Length
+blue_square = 'in-lab_straight_blue_square_crop.tiff'
+kernel_b = cv2.imread(join(RESOURCES,blue_square)) # combine folder name with picture name inside folder
 
 # MatchTemplate()
 res_B = cv2.matchTemplate(image=image,templ=kernel_b,method=5)
@@ -54,13 +55,47 @@ b_box_image = cv2.rectangle(image, (startX_B, startY_B), (endX_B, endY_B), (255,
 # show the output image
 # cv2.imshow("Output based on matchTemplate", b_box_image)
 cv2.imwrite('res_match_template_Blue_BoundingBox.tiff', b_box_image)
+'''
+    cv::TemplateMatchModes 
+    cv::TM_SQDIFF = 0,
+    cv::TM_SQDIFF_NORMED = 1,
+    cv::TM_CCORR = 2,
+    cv::TM_CCORR_NORMED = 3,
+    cv::TM_CCOEFF = 4,
+    cv::TM_CCOEFF_NORMED = 5
+'''
 ```
+* Same procedure used to detect Red & Green Squares. Just change the directory to use the red or green square image as the kernel
+* From what I can gather, it looks like the methods have a varying degree of sensitivity and both method 4 & 5 work in the straight and angled orientations
+* The Max & Min loc returned by the function are the top right & bottom left corners of the bounding box respectively --> use these to get the center of the bounding box and get orientation of the entire board
+
+
+
 #### Process for using matchTemplate() with a camera feed using OpenCV: 
 * (To be added later)
 
 
-#### Process of using MatchTemplate() with camera feed usings ROS:
-* (To be added later)
+#### Process of using MatchTemplate() with camera feed using ROS:
+* For Tic-Tac-Toe, created a Node because we needed to output the centers for each of the squares to draw the x-y axis and get the orientation
+```
+print("Your OpenCV version is: " + cv2.__version__)  
+
+# Initialize a Node:
+rospy.init_node('Colored_Square_Detect', anonymous=False)
+rospy.loginfo(">> Colored Square Detect Node Successfully Created")
+
+# Setup Publishers
+pub_center = rospy.Publisher("ttt_board_origin", TransformStamped, queue_size=20)
+    
+# Setup Listeners
+tfBuffer = tf2_ros.Buffer()
+listener = tf2_ros.TransformListener(tfBuffer)
+
+# create subscriber to ros Image Topic - pulled from kernel_color_detect
+image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
+```
+* Ran the launch file1 for the camera (t2_vision) along with the script for Colored Square Detect
+
 
 # Making Template Matching More Robust: 
 * Template matching is sensitive to changes in lighting, scale, rotation, etc which isn’t ideal for object detection in dynamic environments
@@ -87,4 +122,5 @@ Major advantages of SIFT are
 ## FREAK:
 
 ### References for FREAK:
+*https://medium.com/data-breach/introduction-to-surf-speeded-up-robust-features-c7396d6e7c4e
 
