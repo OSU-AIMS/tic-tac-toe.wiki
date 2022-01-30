@@ -1,5 +1,8 @@
 Based on Github issue: [RGB Image Kernel-Based Board Pose Detection](https://github.com/OSU-AIMS/tic-tac-toe/issues/10)
+# Contour Detection:
+* 
 
+# MatchTemplate(): 
 ## Note for use: 
 * MatchTemplate works well for objects whose size, orientation, and camera focal length **does not change.** 
 * Static Images/Environments = Good Detection
