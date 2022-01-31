@@ -1,5 +1,26 @@
 # Contour Detection:
-* 
+* Works well if the objects are distinct shapes
+* Common method of object detection in static images. 
+
+Pick & Place of Rectangle Box: 
+* Used to detect the location of the rectangular box to obtain center and orientation
+* Eventually adapted into the Tic-Tac-Toe project
+
+Tic-Tac-Toe: 
+* Initially used contour detect for board orientation
+* Worked well but had trouble with orientation --> moved to using MatchTemplate()
+
+### Complications with Contour Detection: 
+* If object is square, then rotating it by 45 degrees will mess with orientation
+* Obscuring parts of the contour slightly will mess with the detection
+
+Documentation for Contour Detection: 
+* https://docs.opencv.org/4.2.0/d4/d73/tutorial_py_contours_begin.html
+* https://docs.opencv.org/4.2.0/d4/d73/tutorial_py_contours_begin.html
+
+References: 
+* https://learnopencv.com/contour-detection-using-opencv-python-c/#What-are-Contours
+* https://www.pyimagesearch.com/2021/10/06/opencv-contour-approximation/
 
 # MatchTemplate(): 
 Based on Github issue: [RGB Image Kernel-Based Board Pose Detection](https://github.com/OSU-AIMS/tic-tac-toe/issues/10)
