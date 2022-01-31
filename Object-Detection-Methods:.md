@@ -150,9 +150,21 @@ image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
 * http://www.cse.psu.edu/~rtc12/CSE486/lecture31_6pp.pdf
 
 ## SURF:
-* (to be added later)
+* Stands for Speeded Up Robust Features
+* 2 Steps: Feature Extraction & Feature Description: 
+
+Feature Extraction: 
+* Uses a very basic Hessian matrix approximation.
+* Integral Images: way of calculating the sum of values (pixel values) in a given image — or a rectangular subset of a grid (the given image)
+* Uses the Hessian matrix because of its good performance in computation time and accuracy.
+* Goal: fixing a reproducible orientation based on information from a circular region around the keypoint
+
+Feature Description: 
+* Construct a square region aligned to the selected orientation and extract the SURF descriptor from it
+* In order to be invariant to rotation, surf tries to identify a reproducible orientation for the interest points
+* 
+
 ### References for SURF:
 * https://medium.com/data-breach/introduction-to-surf-speeded-up-robust-features-c7396d6e7c4e
-
-
-
+* Paper presenting a novel scale and rotation-invariant interest point detector and descriptor: https://people.ee.ethz.ch/~surf/eccv06.pdf
+* https://www.sciencedirect.com/science/article/pii/S2212671612002144
