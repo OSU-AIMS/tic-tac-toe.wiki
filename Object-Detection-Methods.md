@@ -102,11 +102,6 @@ cv2.imwrite('res_match_template_Blue_BoundingBox.tiff', b_box_image)
 * The Max & Min loc returned by the function are the top right & bottom left corners of the bounding box respectively --> use these to get the center of the bounding box and get orientation of the entire board
 
 
-
-#### Process for using matchTemplate() with a camera feed using OpenCV: 
-* (To be added later)
-
-
 #### Process of using MatchTemplate() with camera feed using ROS:
 * For Tic-Tac-Toe, created a Node because we needed to output the centers for each of the squares to draw the x-y axis and get the orientation
 ```
