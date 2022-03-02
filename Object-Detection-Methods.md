@@ -129,6 +129,7 @@ image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
 * Various methods to making Template Matching more robust to fluctuations in the environments
 
 ## SIFT: 
+* Patented - not free for commercial use
 * Scale Invariant Feature Transform - Feature Detection in Computer Vision
 * Locates Key Points of the image to be used as features for image during model training → Key Points aren’t affected by size/orientation of image
 
@@ -139,12 +140,31 @@ image_sub = rospy.Subscriber("/camera/color/image_raw", Image, runner)
 * Efficiency: close to real-time performance
 * Extensibility: can easily be extended to a wide range of different feature types, with each adding robustness
 
+**Example: ** from https://pysource.com/2018/03/21/feature-detection-sift-surf-obr-opencv-3-4-with-python-3-tutorial-25/
+```
+import cv2
+import numpy as np
+img = cv2.imread("the_book_thief.jpg", cv2.IMREAD_GRAYSCALE)
+
+surf = cv2.xfeatures2d.SURF_create()
+
+keypoints_surf, descriptors = surf.detectAndCompute(img, None)
+
+img = cv2.drawKeypoints(img, keypoints, None)
+cv2.imshow("Image", img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+
 ### References for SIFT:
 * https://www.analyticsvidhya.com/blog/2019/10/detailed-guide-powerful-sift-technique-image-matching-python/
 * https://medium.com/data-breach/introduction-to-sift-scale-invariant-feature-transform-65d7f3a72d40
 * http://www.cse.psu.edu/~rtc12/CSE486/lecture31_6pp.pdf
+* https://pysource.com/2018/03/21/feature-detection-sift-surf-obr-opencv-3-4-with-python-3-tutorial-25/
 
 ## SURF:
+* Patented - not free for commercial use
 * Stands for Speeded Up Robust Features
 * 2 Steps: Feature Extraction & Feature Description: 
 
@@ -152,14 +172,53 @@ Feature Extraction:
 * Uses a very basic Hessian matrix approximation.
 * Integral Images: way of calculating the sum of values (pixel values) in a given image — or a rectangular subset of a grid (the given image)
 * Uses the Hessian matrix because of its good performance in computation time and accuracy.
-* Goal: fixing a reproducible orientation based on information from a circular region around the keypoint
+* Goal: fixing a reproducible orientation based on information from a circular region around the key point
 
 Feature Description: 
 * Construct a square region aligned to the selected orientation and extract the SURF descriptor from it
 * In order to be invariant to rotation, surf tries to identify a reproducible orientation for the interest points
-* 
+Example: 
+```
+First we import the libraries and load the image:`
+import cv2`
+import numpy as np`
+img = cv2.imread("the_book_thief.jpg", cv2.IMREAD_GRAYSCALE)`
+
+We then load one by one the three algorithms.`
+sift = cv2.xfeatures2d.SIFT_create()`
+
+keypoints_sift, descriptors = sift.detectAndCompute(img, None)`
+
+img = cv2.drawKeypoints(img, keypoints, None)`
+cv2.imshow("Image", img)`
+cv2.waitKey(0)`
+cv2.destroyAllWindows()`
+```
 
 ### References for SURF:
 * https://medium.com/data-breach/introduction-to-surf-speeded-up-robust-features-c7396d6e7c4e
 * Paper presenting a novel scale and rotation-invariant interest point detector and descriptor: https://people.ee.ethz.ch/~surf/eccv06.pdf
 * https://www.sciencedirect.com/science/article/pii/S2212671612002144
+* https://pysource.com/2018/03/21/feature-detection-sift-surf-obr-opencv-3-4-with-python-3-tutorial-25/
+
+## ORB: 
+* Combination of FAST Key point detector & BRIEF descriptor to improve performance
+* FAST: Features from Accelerated Segment Test: detect features from provided image
+* Brute Force Matcher:takes the descriptor of one feature in first set and is matched with all other features in second set using some distance calculation. And the closest one is returned.
+* Basic Algorithm: 
+- Take the query image and convert it to grayscale. 
+- Now Initialize the ORB detector and detect the keypoints in query image and scene. 
+- Compute the descriptors belonging to both the images. 
+- Match the key points using Brute Force Matcher. 
+- Show the matched images. 
+
+### References for ORB: 
+* https://pysource.com/2018/03/21/feature-detection-sift-surf-obr-opencv-3-4-with-python-3-tutorial-25/
+* https://iopscience.iop.org/article/10.1088/1742-6596/1237/3/032020/pdf
+* https://www.geeksforgeeks.org/feature-matching-using-orb-algorithm-in-python-opencv/
+* https://docs.opencv.org/4.2.0/dc/dc3/tutorial_py_matcher.html
+
+## Supplemental resources:
+* 2015 Paper using 1D-template matching algorithm ([https://www.scirp.org/pdf/jsip_2015040214202818.pdf](https://www.scirp.org/pdf/jsip_2015040214202818.pdf))
+- Results: Experimental results show that the computational time of the proposed approach is faster and performance is better than three basic template matching methods. Moreover, our approach is robust to detect the target object with changes of illumination in the template also when the Gaussian noise added to the source image. 
+* 
