@@ -219,6 +219,5 @@ cv2.destroyAllWindows()`
 * https://docs.opencv.org/4.2.0/dc/dc3/tutorial_py_matcher.html
 
 ## Supplemental resources:
-* 2015 Paper using 1D-template matching algorithm ([https://www.scirp.org/pdf/jsip_2015040214202818.pdf](https://www.scirp.org/pdf/jsip_2015040214202818.pdf))
-- Results: Experimental results show that the computational time of the proposed approach is faster and performance is better than three basic template matching methods. Moreover, our approach is robust to detect the target object with changes of illumination in the template also when the Gaussian noise added to the source image. 
-* 
+* 2015 Paper using 1D-template matching algorithm ([https://www.scirp.org/pdf/jsip_2015040214202818.pdf](https://www.scirp.org/pdf/jsip_2015040214202818.pdf)) Results: Experimental results show that the computational time of the proposed approach is faster and performance is better than three basic template matching methods. Moreover, our approach is robust to detect the target object with changes of illumination in the template also when the Gaussian noise added to the source image. 
+* 2021 Paper using two-stage & dual-check bounded partial correlation: [https://link.springer.com/article/10.1007/s10044-021-00997-7](https://link.springer.com/article/10.1007/s10044-021-00997-7)
