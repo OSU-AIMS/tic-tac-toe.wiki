@@ -134,3 +134,20 @@ Reason for Image Kernel:
 - Motoman MH5L Robot
 - Realsense-ros
 - OpenCV version 4.2.0
+### Physical Setup: 
+- X-pieces at constant distance from robot pedestal
+- transform of board obtained using fiducial markers (Red, Green, Blue circles on corners of board)
+![Screenshot from 2022-03-02 09-35-40](https://user-images.githubusercontent.com/76061328/156382635-eac67c9b-3a71-4cbd-8493-e6f550c5729b.png)
+
+### Demonstration: 
+- [RVIZ & Terminal Video](https://buckeyemailosu-my.sharepoint.com/:v:/g/personal/khan_764_buckeyemail_osu_edu/EYYc4h5nfqFAk04C2n-XDzgBnSUMNG5K8eLgiwXZN_uoCw?e=9jDrdb)
+- [Robot Motion during Game](https://buckeyemailosu-my.sharepoint.com/:v:/g/personal/khan_764_buckeyemail_osu_edu/EUE0xxh1-SxMie2ss1bk7uMBV0F8jnjg0i64Cp18UF3Fvg?e=vuoamO)
+
+
+## Further Work: 
+- Robot motion needs to be constrained or smoothed out to avoid extraneous robot motion
+[Example of Extraneous Robot Motion](https://buckeyemailosu-my.sharepoint.com/:v:/g/personal/khan_764_buckeyemail_osu_edu/EcPGDYpP2K1FqEzE7n0aLqIBobyP_mt65dWLcoN54C9RzQ?e=1353Gl)
+Context: 
+Robot should move linearly down to pick X, linearly back up to move to the location where it wants to put the X, then down to drop X. 
+- Template Matching Algorithm can be more robust to lighting, scale, and rotation changes
+
